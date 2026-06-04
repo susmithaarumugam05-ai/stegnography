@@ -1,0 +1,108 @@
+*{
+padding:0;
+padding:0;
+text-decoration:none;
+list-style:none;
+box-sizing:border-box;
+}
+body {
+  font-family: montserrat;
+  background: skyblue;
+  padding: 30px;
+padding-top:110px;
+  text-align: left;
+}
+nav{
+background:#2c3e50;;
+height:80px;
+width:100%;
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+}
+label.logo{
+color:white;
+font-size:35px;
+line-height:80px;
+padding:0 100px;
+font-weight:bold;
+}
+nav ul{
+float:right;
+margin-right:20px;
+
+}
+nav ul li{
+display:inline-block;
+line-height: 80px;
+margin: 0px 5px;
+}
+nav ul li a{
+color:white;
+font-size:17px;
+padding:7px 13px;
+border-radius:3px;
+text-transform:uppercase;
+}
+.checkbtn{
+font-size:30px;
+color:white;
+float:right;
+line-height:80px;
+margin-right:40px;
+cursor:pointer;
+display:none;
+}
+#check
+{
+display:none;
+}
+nav ul li a{
+font-size:16px;
+}
+.hero-title{
+color:white;
+text-align:center;
+}
+.hero-subtitle{
+color:white !important;
+text-align:center;
+}
+
+.container {
+  background: white;
+  max-width: 600px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+}
+
+
+
+input[type="file"], textarea {
+  width: 50%;
+  margin: 5px ;
+  padding: 10px;
+}
+
+button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+#result {
+  margin-top: 20px;
+  font-weight: bold;
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LSB Steganography Web App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+</head>
+<body>
+<nav>
+<input type="checkbox" id="check">
+<label for="check" class="checkbtn">
+<i style="font-size:24px" class="fa">&#xf00b;</i>
+
+</label>
+<label class="logo">CyberX</label>
+<ul>
+<li><a href="#">Home</a></li>
+<li><a href="#">About us</a></li>
+<li><a href="#">Contact us</a></li>
+</ul>
+</nav>
+<div class="content">
+<h1 class="hero-title">🕵️‍♂️ LSB Steganography</h1>
+<p class="hero-subtitle">Secure your byte world</p>
+</div>
+
+<br>
+<br>
+
+<div class="container">
+
+    <h3><center>🔐 Encode Message</center></h3>
+    <center><form action="/encode" method="post" enctype="multipart/form-data">
+<input type="file" name="image" required><br><br>
+      <textarea name="message" placeholder="Enter secret message..." required></textarea><br><br>
+      <button type="submit">Encrypt & Download</button>
+   </center> </form>
+<br>
+    <hr>
+
+    <h3><center>🔓 Decode Message</center></h3>
+   <center> <form id="decodeForm" enctype="multipart/form-data">
+      <input type="file" name="image" id="decodeImage" required><br><br>
+      <button type="submit">Extract Message</button>
+    </center></form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('decodeForm');
+    const result = document.getElementById('result');
+
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      const formData = new FormData(form);
+      const res = await fetch('/decode', {
+        method: 'POST',
+        body: formData
+      });
+      const data = await res.json();
+      result.textContent = "🔍 Hidden Message: " + data.message;
+    }
+  </script>
+</body>
+</html>
